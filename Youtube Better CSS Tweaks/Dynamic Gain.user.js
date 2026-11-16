@@ -1,17 +1,18 @@
 // ==UserScript==
 // @name         Youtube Gentle's Auto Gain
 // @author       GentlePuppet
-// @version      4.0.3
+// @version      5.0.0
 // @description  This script automatically boosts quiet YouTube videos or lowers loud videos by automatically adjusting audio gain with smoothing.
-// @author       Special Thanks to this old extension I found and adapted some of their javascript: https://github.com/Kelvin-Ng/youtube-volume-normalizer
-// @include      https://www.youtube.com/*
-// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAACXBIWXMAAAsTAAALEwEAmpwYAAA55mlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxMzggNzkuMTU5ODI0LCAyMDE2LzA5LzE0LTAxOjA5OjAxICAgICAgICAiPgogICA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgICAgICAgICB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIKICAgICAgICAgICAgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIgogICAgICAgICAgICB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIKICAgICAgICAgICAgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPHhtcDpDcmVhdG9yVG9vbD5BZG9iZSBQaG90b3Nob3AgQ0MgMjAxNyAoTWFjaW50b3NoKTwveG1wOkNyZWF0b3JUb29sPgogICAgICAgICA8eG1wOkNyZWF0ZURhdGU+MjAxNy0wNC0xMVQwOTo0MzozMi0wNzowMDwveG1wOkNyZWF0ZURhdGU+CiAgICAgICAgIDx4bXA6TW9kaWZ5RGF0ZT4yMDE3LTA0LTExVDExOjA2OjQwLTA3OjAwPC94bXA6TW9kaWZ5RGF0ZT4KICAgICAgICAgPHhtcDpNZXRhZGF0YURhdGU+MjAxNy0wNC0xMVQxMTowNjo0MC0wNzowMDwveG1wOk1ldGFkYXRhRGF0ZT4KICAgICAgICAgPGRjOmZvcm1hdD5pbWFnZS9wbmc8L2RjOmZvcm1hdD4KICAgICAgICAgPHBob3Rvc2hvcDpDb2xvck1vZGU+MzwvcGhvdG9zaG9wOkNvbG9yTW9kZT4KICAgICAgICAgPHhtcE1NOkluc3RhbmNlSUQ+eG1wLmlpZDo2YzkxOTM3NC1mODJkLTQwNDctOGFhNy0yODBkODQ5NzljYTg8L3htcE1NOkluc3RhbmNlSUQ+CiAgICAgICAgIDx4bXBNTTpEb2N1bWVudElEPnhtcC5kaWQ6YzRiYTBmMTAtNTZmYi00MjIxLWEyYjAtMTFjYmM5NzM2YzRiPC94bXBNTTpEb2N1bWVudElEPgogICAgICAgICA8eG1wTU06T3JpZ2luYWxEb2N1bWVudElEPnhtcC5kaWQ6YzRiYTBmMTAtNTZmYi00MjIxLWEyYjAtMTFjYmM5NzM2YzRiPC94bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ+CiAgICAgICAgIDx4bXBNTTpIaXN0b3J5PgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSJSZXNvdXJjZSI+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDphY3Rpb24+Y3JlYXRlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6aW5zdGFuY2VJRD54bXAuaWlkOmM0YmEwZjEwLTU2ZmItNDIyMS1hMmIwLTExY2JjOTczNmM0Yjwvc3RFdnQ6aW5zdGFuY2VJRD4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OndoZW4+MjAxNy0wNC0xMVQwOTo0MzozMi0wNzowMDwvc3RFdnQ6d2hlbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OnNvZnR3YXJlQWdlbnQ+QWRvYmUgUGhvdG9zaG9wIENDIDIwMTcgKE1hY2ludG9zaCk8L3N0RXZ0OnNvZnR3YXJlQWdlbnQ+CiAgICAgICAgICAgICAgIDwvcmRmOmxpPgogICAgICAgICAgICAgICA8cmRmOmxpIHJkZjpwYXJzZVR5cGU9IlJlc291cmNlIj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OmFjdGlvbj5zYXZlZDwvc3RFdnQ6YWN0aW9uPgogICAgICAgICAgICAgICAgICA8c3RFdnQ6aW5zdGFuY2VJRD54bXAuaWlkOjZjOTE5Mzc0LWY4MmQtNDA0Ny04YWE3LTI4MGQ4NDk3OWNhODwvc3RFdnQ6aW5zdGFuY2VJRD4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OndoZW4+MjAxNy0wNC0xMVQxMTowNjo0MC0wNzowMDwvc3RFdnQ6d2hlbj4KICAgICAgICAgICAgICAgICAgPHN0RXZ0OnNvZnR3YXJlQWdlbnQ+QWRvYmUgUGhvdG9zaG9wIENDIDIwMTcgKE1hY2ludG9zaCk8L3N0RXZ0OnNvZnR3YXJlQWdlbnQ+CiAgICAgICAgICAgICAgICAgIDxzdEV2dDpjaGFuZ2VkPi88L3N0RXZ0OmNoYW5nZWQ+CiAgICAgICAgICAgICAgIDwvcmRmOmxpPgogICAgICAgICAgICA8L3JkZjpTZXE+CiAgICAgICAgIDwveG1wTU06SGlzdG9yeT4KICAgICAgICAgPHRpZmY6T3JpZW50YXRpb24+MTwvdGlmZjpPcmllbnRhdGlvbj4KICAgICAgICAgPHRpZmY6WFJlc29sdXRpb24+NzIwMDAwLzEwMDAwPC90aWZmOlhSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpZUmVzb2x1dGlvbj43MjAwMDAvMTAwMDA8L3RpZmY6WVJlc29sdXRpb24+CiAgICAgICAgIDx0aWZmOlJlc29sdXRpb25Vbml0PjI8L3RpZmY6UmVzb2x1dGlvblVuaXQ+CiAgICAgICAgIDxleGlmOkNvbG9yU3BhY2U+NjU1MzU8L2V4aWY6Q29sb3JTcGFjZT4KICAgICAgICAgPGV4aWY6UGl4ZWxYRGltZW5zaW9uPjE0NDwvZXhpZjpQaXhlbFhEaW1lbnNpb24+CiAgICAgICAgIDxleGlmOlBpeGVsWURpbWVuc2lvbj4xNDQ8L2V4aWY6UGl4ZWxZRGltZW5zaW9uPgogICAgICA8L3JkZjpEZXNjcmlwdGlvbj4KICAgPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAKPD94cGFja2V0IGVuZD0idyI/Pkco/OsAAAAgY0hSTQAAeiUAAICDAAD5/wAAgOkAAHUwAADqYAAAOpgAABdvkl/FRgAABSdJREFUeNrsnd1x2kwYRp9lcm/cgVNB6CCiA9yBXUGgAscVGCqIOzAdiFQQXIHpIHIF+12smE9DJKTVH/buOTPMeOQbe/fo/VsQxlorgLZMWAJAIEAgQCBAIAAEAgQCBAIEAkAgQCBAIEAgAAQCBAIEAgQCQCBAIEAgQCBAIAAEAgSCT8WXsovGmIv+UVaaSpqdXC67JklXFdeLJBf6V3Y1v99Leq+4np1eM/9eG3dfSj6Eakov9izQiRBJxcYn3M+t5SyKuBtKuFEEsk6ERNI3STcNogMMy17SQdJrLldrsQYTKJfmh6QF+/Up2EramPoUWyuQrLX/vHzEsVJqJcvrU75S61E6lLnSOgJZ6UnSkps5CNZGWo2SwvKC+IWiN8ii/PZcfdRZoFyelMI46IJ7XiVRmSu+g8QX5AmaWb7HjWksUF7zkLbCJ8n3uhGNUlheqaesbVTMT9v8LinsgfWMjkZ7XitQYbIM8aWypLNAchNmiJPava+tgazEc4Dj5vrY1nvXQJazLahJY3UpbMb6Rc+si0DfWb/o+d66BrLSX7njC4iXzEjX3jVQfu6FPDC1ZzyYUP9AlzoIgWAwgUhfUOvCOYG+sW5Q5wIRCDpFoMo2nhYeTlt536OM8OSZcj+MUgPZUCPPnz/SYoEOLahyYhJVC39zI728SGnqfobOrXycT+dIEuntTXp6Iq11ZBJ1B7ZcOpHu7jChQfwmhVUV1r9+ubSWJGjSk0BxprU0dTKR1jqnsHi5u3NpbblkLToIFPcxxnTqCuy3N9JajRNxF9FN2v40da0/bf+UFNaWxcINIX/+pD5CoA5p7eGBaTYprIe0Fuc0u9SJ0tN4GRPmhwntAP/Wei09PkpZFr5C1hoEGoIsk1Yr6fk5OoGogfqqjyKdZhOBhuD52UWk0NIaEWgkIppmE4GGZr930Wi3IwJBC2azoKfZCDQWxWk2AgE4vrAEI7HdulrocEAg8OBwkO7vwyiiSWEjcpxOf/0arDxEoKEIdZBIBBqY3U6az13KiuFwlQjUc7oK/TCVCDQA67WrcyKU51wE2osnlNWnq/v74NryM+x9IlCGIWfa8ttbV+vEI0+lE9RAPnXOZuNSVsb9hUA+BDpFHlIgbrFjugp4itxHCquqgV5py8OfInvySgprQkRT5D5gDlRsyyObIg9ZA+2jS1eRDgJ9KkKfCBTHLRj5FLkPgeKsgeKbIo9eA4WZwuKdIvdBqRPnnlTPl+3C/05UuHKuC6MVgVoXJr4hC0hfRCAYJQK9sm5Q5wIRCKiB4HI10Lk2fir3pXMA10bKvNp448IWaQwy0zKFkcag1oE6gX6zftHzu4tARCA460BlEX2EMzEK6GMN5HsWdmTLGkbL1tQ0Uk0E2rCO0VK797UCGWkn94K42JkG+970TfWPrGd0NNrzRgLlJq5Z02hYm4ZZp7YLK2KlVFLC+gafuual+9+yCytyK2ZDIbPP97gxXgLlLd2cojrMyCNpbjzPP70/mWrc4dqcmii4msdbnlYCFURaEY2CiTqr1h74FNFVWFdY/5C0YE8+BVtJG+N585e60odAJTIlcl9UfyOetfgRCuOD3Puad5L2puX7vEYRqEKqaUGk4xjg6kQuxgP+6acoyfvJ9daifDiBOkSyItOKaHbVIMolH2CTq6LDe8X17KTmvHit2VgggMG7MAAEAgQCBAIEAgQCQCBAIEAgQCAABAIEAgQCBAJAIEAgQCBAIAAEAgQCBAIEAgQCQCC4CP8NALpSx+9Fg594AAAAAElFTkSuQmCC
+// @match        https://www.youtube.com/*
+// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAFJ0lEQVR42uyd3XHaTBhGn2Vyb9yBU0HoIKID3IFdQaACxxUYKog7MB2IVBBcgekgcgX7XayYT0MkpNUf9u45M8x45Bt79+j9WxDGWiuAtkxYAkAgQCBAIEAgAAQCBAIEAgQCQCBAIEAgQCAABAIEAgQCBAJAIEAgQCBAIEAgAAQCBIJPxZeyi8aYi/5RVppKmp1cLrsmSVcV14skF/pXdjW/30t6r7ienV4z/14bd19KPoRqSi/2LNCJEEnFxifcz63lLIq4G0q4UQSyToRE0jdJNw2iAwzLXtJB0msuV2uxBhMol+aHpAX79SnYStqY+hRbK5Cstf+8fMSxUmoly+tTvlLrUTqUudI6AlnpSdKSmzkI1kZajZLC8oL4haI3yKL89lx91FmgXJ6UwjjognteJVGZK76DxBfkCZpZvseNaSxQXvOQtsInyfe6EY1SWF6pp6xtVMxP2/wuKeyB9YyORnteK1BhsgzxpbKks0ByE2aIk9q9r62BrMRzgOPm+tjWe9dAlrMtqEljdSlsxvpFz6yLQN9Zv+j53roGstJfueMLiJfMSNfeNVB+7oU8MLVnPJhQ/0CXOgiBYDCBSF9Q68I5gb6xblDnAhEIOkWgyjaeFh5OW3nfo4zw5JlyP4xSA9lQI8+fP9JigQ4tqHJiElULf3MjvbxIaep+hs6tfJxP50gS6e1NenoirXVkEnUHtlw6ke7uMKFB/CaFVRXWv365tJYkaNKTQHGmtTR1MpHWOqeweLm7c2ltuWQtOggU9zHGdOoK7Lc30lqNE3EX0U3a/jR1rT9t/5QU1pbFwg0hf/6kPkKgDmnt4YFpNimsh7QW5zS71InS03gZE+aHCe0A/9Z6LT0+SlkWvkLWGgQagiyTVivp+Tk6gaiB+qqPIp1mE4GG4PnZRaTQ0hoRaCQimmYTgYZmv3fRaLcjAkELZrOgp9kINBbFaTYCATi+sAQjsd26WuhwQCDw4HCQ7u/DKKJJYSNynE5//RqsPESgoQh1kEgEGpjdTprPXcqK4XCVCNRzugr9MJUINADrtatzIpTnXATaiyeU1aer+/vg2vIz7H0iUIYhZ9ry21tX68QjT6UT1EA+dc5m41JWxv2FQD4EOkUeUiBusWO6CniK3EcKq6qBXmnLw58ie/JKCmtCRFPkPmAOVGzLI5siD1kD7aNLV5EOAn0qQp8IFMctGPkUuQ+B4qyB4psij14DhZnC4p0i90GpE+eeVM+X7cL/TlS4cq4LoxWBWhcmviELSF9EIBglAr2yblDnAhEIqIHgcjXQuTZ+KvelcwDXRsq82njjwhZpDDLTMoWRxqDWgTqBfrN+0fO7i0BEIDjrQGURfYQzMQroYw3kexZ2ZMsaRsvW1DRSTQTasI7RUrv3tQIZaSf3grjYmQb73vRN9Y+sZ3Q02vNGAuUmrlnTaFibhlmntgsrYqVUUsL6Bp+65qX737ILK3IrZkMhs8/3uDFeAuUt3ZyiOszII2luPM8/vT+Zatzh2pyaKLiax1ueVgIVRFoRjYKJOqvWHvgU0VVYV1j/kLRgTz4FW0kb43nzl7rSh0AlMiVyX1R/I561+BEK44Pc+5p3kvam5fu8RhGoQqppQaTjGODqRC7GA/7ppyjJ+8n11qJ8OIE6RLIi04podtUgyiUfYJOrosN7xfXspOa8eK3ZWCCAwbswAAQCBAIEAgQCBAJAIEAgQCBAIAAEAgQCBAIEAkAgQCBAIEAgAAQCBAIEAgQCBAJAILgI/w0AulLH70WDn3gAAAAASUVORK5CYII=
 // @run-at       document-start
 // @updateURL    https://github.com/GentlePuppet/Gentles_Tampermonkey_Userscripts/raw/main/Youtube%20Better%20CSS%20Tweaks/Dynamic%20Gain.user.js
 // @downloadURL  https://github.com/GentlePuppet/Gentles_Tampermonkey_Userscripts/raw/main/Youtube%20Better%20CSS%20Tweaks/Dynamic%20Gain.user.js
 // ==/UserScript==
 /* eslint-disable no-lone-blocks, no-multi-spaces */
 /* globals $, waitForKeyElements */
+
+// Special Thanks to this old extension I found and adapted some of their javascript: https://github.com/Kelvin-Ng/youtube-volume-normalizer
 
 // CSS
 const style = () => {const stylesheet = `
@@ -65,7 +66,7 @@ const style = () => {const stylesheet = `
         color: white;
         padding: 5px 10px;
         border-radius: 5px;
-        opacity: 0.8
+        opacity: 0.8;
         cursor: pointer;
         border: 1px outset #000
     }
@@ -116,7 +117,7 @@ const style = () => {const stylesheet = `
         background-color: var(--yt-spec-overlay-button-secondary,rgba(255,255,255,.1));
     }
 `;
-const styleTag = document.createElement('style'); styleTag.classList.add("userscriptstyle"); styleTag.id = "Gentles-Auto-Gain-CSS"; styleTag.textContent = stylesheet; document.body.insertAdjacentElement('afterend', styleTag);
+const styleTag = document.createElement('style'); styleTag.classList.add("userscriptstyle"); styleTag.id = "Gentles-Auto-Gain-CSS"; styleTag.textContent = stylesheet; document.head.insertAdjacentElement('afterend', styleTag);
 }
 style()
 
@@ -128,9 +129,9 @@ const config = {
     gainSmoothingTime: 0.5,       // Seconds for smoothing gain changes
     compressorEnabled: false,     // Choose whether to enable/disable the compressor (true/false)
     ignoreDRC: false,             // Choose whether to ignore youtube's DRC (Dynamic Range Compression)
-    compressorThreshold: 0,       // Threshold where compression begins
-    compressorKnee: 0,            // Softness of transition into compression
-    compressorRatio: 20,          // Compression ratio. Larger = stronger compression
+    compressorThreshold: -2,      // dB, just under full scale
+    compressorKnee: 0,            // Softness of transition into compression; use 3–6 for something gentler
+    compressorRatio: 20,          // Compression ratio. Larger = stronger compression; max the node allows, so it behaves like a limiter
     compressorAttack: 0.003,      // How quickly the compressor reacts
     compressorRelease: 0.25,      // How quickly the compressor stops compressing
     attemptsongCheck: false,      // Experimental feature to disable autogain on songs
@@ -141,14 +142,11 @@ const gainNode = audioCtx.createGain();
 const compressor = audioCtx.createDynamicsCompressor();
 
 let video = null;
-let ytdapp = null;
 let currentSource = null;
 let currentVideo = null;
 let gainDisabled = false;
 let musicDetected = false;
 let checkMusic = true;
-let container = null;
-let overlay = null;
 
 //==================================================
 // --------------- HELPER FUNCTIONS ---------------
@@ -157,10 +155,24 @@ let overlay = null;
 // Sets the compressor settings from the config
 function applyCompressorConfig() {
     compressor.threshold.value = config.compressorThreshold;
-    compressor.knee.value = config.compressorKnee;
-    compressor.ratio.value = config.compressorRatio;
-    compressor.attack.value = config.compressorAttack;
-    compressor.release.value = config.compressorRelease;
+    compressor.knee.value      = config.compressorKnee;
+    compressor.ratio.value     = config.compressorRatio;
+    compressor.attack.value    = config.compressorAttack;
+    compressor.release.value   = config.compressorRelease;
+}
+
+// Reconnects the audio
+function connectGraph() {
+    gainNode.disconnect();
+    compressor.disconnect();
+
+    if (config.compressorEnabled) {
+        applyCompressorConfig();
+        gainNode.connect(compressor);
+        compressor.connect(audioCtx.destination);
+    } else {
+        gainNode.connect(audioCtx.destination);
+    }
 }
 
 // Get the volume from the stats for nerds
@@ -173,7 +185,7 @@ async function fastLoudnessRead() {
     }
 
     const stats = player.getStatsForNerds();
-    if (!stats) return null;
+    if (!stats) {gainNode.gain.value = 1; return null;}
 
     const vol = stats.volume ?? "";
     const match = vol.match(
@@ -188,7 +200,7 @@ async function fastLoudnessRead() {
     const hasDRC = vol.includes("DRC");
     if (hasDRC && !config.ignoreDRC) {
         gainNode.gain.value = 1;
-        return null;
+        return "DRC";
     }
     if (debug) console.log("🔊 AutoGain: Return DB: " + dB)
 
@@ -198,21 +210,12 @@ async function fastLoudnessRead() {
 // Wait for the video to exist before continuing
 async function waitForElement(selector) {
     if (debug) console.log("🔊 AutoGain: Wait for '" + selector + "'")
-    for (let i = 0; i < 40; i++) { // ~1 second max
+    for (let i = 0; i < 100; i++) {
         const v = document.querySelector(selector)
         if (v) return v;
-        await new Promise(r => setTimeout(r, 25));
+        await new Promise(r => setTimeout(r, 250));
     }
     return null;
-}
-
-// Utility to prevent multiple events firing close together
-function debounce(fn, delay) {
-    let timer = null;
-    return (...args) => {
-        clearTimeout(timer);
-        timer = setTimeout(() => fn(...args), delay);
-    };
 }
 
 // Cookie utilities for saving/loading config settings
@@ -256,12 +259,13 @@ async function initOnWatchPage() {
     window.hasRunGainScript = true;
 
     loadConfigFromCookie();
+    if (!await waitForElement('.ytp-left-controls')) { window.hasRunGainScript = false; return; }
     createOverlay();
     await boostAudio();
     updateGainFromStats(null, null, null, "initOnWatchPage");
 
     // Add an eventlister to the page so the final step is re-run everytime the page changes (new video loads) so the gain can be adjusted (for the new video)
-    window.addEventListener("yt-page-data-updated", debounceGainUpdate("yt-page-data-updated"));
+    window.addEventListener("yt-page-data-updated", () => debounceGainUpdate("yt-page-data-updated"));
 }
 
 // Create the gain overlay
@@ -311,11 +315,11 @@ function createOverlay() {
 
     let headerRow = document.createElement('div'); headerRow.style.display = 'flex'; headerRow.style.justifyContent = 'space-between'; headerRow.style.alignItems = 'center';
     let headerTitle = document.createElement('div'); headerTitle.textContent = 'Gain Settings'; headerTitle.style.fontWeight = 'bold';
-    let closeButton = document.createElement('div'); closeButton.className = "boost-close"; closeButton.title = "Close settings and Update gain"; closeButton.textContent = '[✕]'; closeButton.style.cursor = 'pointer'; closeButton.style.marginLeft = '10px'; closeButton.style.userSelect = 'none'; closeButton.addEventListener('click', () => {configBox.style.display = 'none';});
+    let closeButton = document.createElement('div'); closeButton.className = "boost-close"; closeButton.title = "Close settings and Update gain"; closeButton.textContent = '[✕]'; closeButton.style.cursor = 'pointer'; closeButton.style.marginLeft = '10px'; closeButton.style.userSelect = 'none'; 
 
     headerRow.appendChild(headerTitle); headerRow.appendChild(closeButton); configBox.appendChild(headerRow);
 
-    closeButton.addEventListener("click", () => {configBox.style.display = "none"; debounce(updateGainFromStats, 250);}); configBox.addEventListener("click", e => {e.stopPropagation();});
+    closeButton.addEventListener("click", () => {configBox.style.display = "none"; updateGainFromStats(null, null, null, "Closing-Config")}); configBox.addEventListener("click", e => {e.stopPropagation();});
 
     // Utility: Create labeled input row
     function createInput(labelText, key, type = 'number', step = 'any', tooltip = '', onChange = null) {
@@ -347,7 +351,7 @@ function createOverlay() {
                 config[key] = input.checked;
                 if (onChange) onChange(input.checked);
                 saveConfigToCookie();
-                console.log(`Config updated: ${key} = ${input.checked}`);
+                if (debug) console.log(`Config updated: ${key} = ${input.checked}`);
             });
 
             toggleContainer.appendChild(input);
@@ -386,6 +390,22 @@ function createOverlay() {
 
         return container;
     }
+    function syncGainButton() {
+        let label, bg, border;
+        if (gainDisabled) {
+            label = "Enable Gain (Current Video)";
+            bg = "#008b0c"; border = "inset";
+        } else if (musicDetected) {
+            label = "Disable Music Check to Enable Gain";
+            bg = "#008b0c"; border = "inset";
+        } else {
+            label = "Disable Gain (Current Video)";
+            bg = "#8b0000"; border = "outset";
+        }
+        disableGainBtn.textContent = label;
+        disableGainBtn.style.backgroundColor = bg;
+        disableGainBtn.style.borderStyle = border;
+    }
 
     // Add input fields to the config box
     configBox.appendChild(createInput("Target Loudness (dB):", "targetLoudnessDb", 'number', 'any',
@@ -402,107 +422,59 @@ function createOverlay() {
 
     configBox.appendChild(createInput("Disable for Music", "attemptsongCheck", "checkbox", '',
                                       "Attempts to check if the current video is music and disables the autogain.\nAutogain is funky on music videos and doesn't work too well, so this is an attempt disabling it automatically for music.",
-                                        () => {
-                                            musicDetected = !musicDetected
-                                            if (gainDisabled) {
-                                                overlay.setOverlayText("🔇 Gain Disabled");
-                                                disableGainBtn.textContent = "Enable Gain (Current Video)";
-                                                disableGainBtn.style.backgroundColor = "#008b0c";
-                                                disableGainBtn.style.borderStyle = "inset";
-                                            } else if (musicDetected) {
-                                                overlay.setOverlayText("🔇 Music Detected");
-                                                disableGainBtn.textContent = "Disable Music Check to Enable Gain";
-                                                disableGainBtn.style.backgroundColor = "#008b0c";
-                                                disableGainBtn.style.borderStyle = "inset";
-                                            } else {
-                                                disableGainBtn.textContent = "Disable Gain (Current Video)";
-                                                disableGainBtn.style.backgroundColor = "#8b0000";
-                                                disableGainBtn.style.borderStyle = "outset";
-                                            }
-                                            updateGainFromStats(false, true)
+                                      async () => {
+                                            await updateGainFromStats(false, true);
+                                            syncGainButton();
                                         }))
 
     configBox.appendChild(createInput("Enable Compressor", "compressorEnabled", "checkbox", '',
                                       "Enable a dynamic range compressor to even out loud and soft parts.\nUseful for videos with inconsistent audio.\nEnable to tweak the compressor settings.",
-                                         () => {
-                                            // Enable the compressor settings box
+                                      () => {
                                             compressorSettingsBox.style.display = config.compressorEnabled ? "block" : "none";
+                                            connectGraph();
 
-                                            // Reposition the config box so it's not jutting out weirdly
                                             let rect = overlay.getBoundingClientRect();
-                                            let left = rect.left + (rect.width - configBox.offsetWidth) / 2
-                                            configBox.style.left = `${left}px`;
-                                            configBox.style.top = `${window.scrollY + rect.top - configBox.offsetHeight - 20}px`;
-
-                                            // Enable and update the compressor
-                                            applyCompressorConfig()
+                                            configBox.style.left = `${rect.left + (rect.width - configBox.offsetWidth) / 2}px`;
+                                            configBox.style.top  = `${window.scrollY + rect.top - configBox.offsetHeight - 20}px`;
                                         }));
 
     configBox.appendChild(compressorSettingsBox);
-    compressorSettingsBox.appendChild(createInput("Threshold (dB):", "compressorThreshold", 'number', 'any', "Threshold where compression begins."),               () => applyCompressorConfig());
-    compressorSettingsBox.appendChild(createInput("Knee (dB):",      "compressorKnee",      'number', 'any', "Softness of transition into compression."),          () => applyCompressorConfig());
-    compressorSettingsBox.appendChild(createInput("Ratio:",          "compressorRatio",     'number', 'any', "Compression ratio. Larger = stronger compression."), () => applyCompressorConfig());
-    compressorSettingsBox.appendChild(createInput("Attack (s):",     "compressorAttack",    'number', 'any', "How quickly the compressor reacts."),                () => applyCompressorConfig());
-    compressorSettingsBox.appendChild(createInput("Release (s):",    "compressorRelease",   'number', 'any', "How quickly the compressor stops compressing."),     () => applyCompressorConfig());
+    compressorSettingsBox.appendChild(createInput("Threshold (dB):", "compressorThreshold", 'number', 'any', "Level in dBFS above which compression starts.\nAbout -2 acts as a peak limiter; -24 to -18 gives real compression.",
+                                                                                                                                                                  () => applyCompressorConfig()));
+    compressorSettingsBox.appendChild(createInput("Knee (dB):",      "compressorKnee",      'number', 'any', "Softness of transition into compression.",          () => applyCompressorConfig()));
+    compressorSettingsBox.appendChild(createInput("Ratio:",          "compressorRatio",     'number', 'any', "Compression ratio. Larger = stronger compression.", () => applyCompressorConfig()));
+    compressorSettingsBox.appendChild(createInput("Attack (s):",     "compressorAttack",    'number', 'any', "How quickly the compressor reacts.",                () => applyCompressorConfig()));
+    compressorSettingsBox.appendChild(createInput("Release (s):",    "compressorRelease",   'number', 'any', "How quickly the compressor stops compressing.",     () => applyCompressorConfig()));
 
 
     // Toggle to Disable Gain for the current video
     let disableGainBtn = document.createElement('button');
     disableGainBtn.className = "disable-gain";
-    disableGainBtn.textContent = "Disable Gain (Current Video)";
-    disableGainBtn.style.backgroundColor = "#8b0000";
+    syncGainButton();
 
-    disableGainBtn.addEventListener('click', () => {
-        gainDisabled = !gainDisabled;
-        if (gainDisabled) {
+    disableGainBtn.addEventListener('click', async () => {
+        if (gainDisabled || musicDetected) {
+            gainDisabled = false;
+            await updateGainFromStats(false, true, true);
+        } else {
+            gainDisabled = true;
             gainNode.gain.value = 1;
             overlay.setOverlayText("🔇 Gain Disabled");
-            disableGainBtn.textContent = "Enable Gain (Current Video)";
-            disableGainBtn.style.backgroundColor = "#008b0c";
-            disableGainBtn.style.borderStyle = "inset";
-        } else {
-            updateGainFromStats(false, true, true)
-            disableGainBtn.textContent = "Disable Gain (Current Video)";
-            disableGainBtn.style.backgroundColor = "#8b0000";
-            disableGainBtn.style.borderStyle = "outset";
         }
+        syncGainButton();
     });
     configBox.appendChild(disableGainBtn);
-
 
     // Toggle box visibility when clicking the overlay
     overlay.addEventListener("click", () => {
         if (configBox.style.display === "none") {
-            // Show the box
             configBox.style.display = "flex";
-
-            // Get the overlay position and dimensions
             let rect = overlay.getBoundingClientRect();
             let left = rect.left + (rect.width - configBox.offsetWidth) / 2
-
-            // Position the configBox centered above the overlay
             configBox.style.left = `${left}px`;
-
-            // Put the box just above the overlay with some spacing
             configBox.style.top = `${window.scrollY + rect.top - configBox.offsetHeight - 20}px`;
-
-            if (gainDisabled) {
-                overlay.setOverlayText("🔇 Gain Disabled");
-                disableGainBtn.textContent = "Enable Gain (Current Video)";
-                disableGainBtn.style.backgroundColor = "#008b0c";
-                disableGainBtn.style.borderStyle = "inset";
-            } else if (musicDetected) {
-                overlay.setOverlayText("🔇 Music Detected");
-                disableGainBtn.textContent = "Disable Music Check to Enable Gain";
-                disableGainBtn.style.backgroundColor = "#008b0c";
-                disableGainBtn.style.borderStyle = "inset";
-            } else {
-                disableGainBtn.textContent = "Disable Gain (Current Video)";
-                disableGainBtn.style.backgroundColor = "#8b0000";
-                disableGainBtn.style.borderStyle = "outset";
-            }
+            syncGainButton();
         } else {
-            // Hide the box
             configBox.style.display = "none";
             updateGainFromStats(false, true)
         }
@@ -518,9 +490,13 @@ async function boostAudio() {
 
     // A short break to check for the video element
     video = await waitForElement('#movie_player video');
+    if (!video) return;
 
     video.addEventListener("loadeddata", () => debounceGainUpdate("loadeddata"));
-    video.addEventListener("canplay", () => debounceGainUpdate("canplay"));
+    video.addEventListener('play', () => { if (audioCtx.state === 'suspended') audioCtx.resume(); });
+
+    // Runs everytime the video seeks, which resets the gain (not ideal if you disabled it for the video)
+    // video.addEventListener("canplay", () => debounceGainUpdate("canplay"));
 
     // Save the found video as the current video to adjust the gain for
     currentVideo = video;
@@ -535,42 +511,38 @@ async function boostAudio() {
 }
 
 // Create the audio Nodes
+const sources = new WeakMap(); // one MediaElementSource per <video>, ever
 async function setupAudioGraph(video) {
-    if (debug) console.log("🔊 AutoGain: Begin setupAudioGraph (6)")
-    // Reset gain
     gainNode.gain.value = 1;
 
-    // Disconnect existing source if any
-    if (currentSource) {
-        currentSource.disconnect();
-        if (debug) console.log("🔊 AutoGain: Disconnected Source")
-
+    let source = sources.get(video);
+    if (!source) {
+        source = audioCtx.createMediaElementSource(video);
+        sources.set(video, source);
     }
+    if (currentSource && currentSource !== source) currentSource.disconnect();
 
-    // Create new source
-    const source = audioCtx.createMediaElementSource(video);
+    source.connect(gainNode);   // connecting the same pair twice is a harmless no-op
     currentSource = source;
 
-    // If the compressor is enabled create and connect it, otherwise just connect the gain to the audio
-    if (config.compressorEnabled) {
-        source.connect(compressor);
-        compressor.connect(gainNode);
-        applyCompressorConfig()
-        if (debug) console.log("🔊 AutoGain: Connected Compressor")
-
-    } else {
-        source.connect(gainNode);
-        if (debug) console.log("🔊 AutoGain: Connected Gain")
-    }
-
-    // Plug the gained audio back into the audio output
-    gainNode.connect(audioCtx.destination);
+    connectGraph();
 }
 
 // Experimental Song Check Function
 async function attemptSongCheck() {
     if (debug) console.log("🔊 AutoGain: Checking for Song")
     let details = document.getElementById('movie_player')?.getPlayerResponse()?.videoDetails;
+    if (!details) return false;
+
+    // Inital quick check using youtube's catagory system.
+    if (document.getElementById('movie_player')?.getPlayerResponse()?.microformat?.playerMicroformatRenderer?.category === "Music") {
+        console.log("%c🔊 AutoGain: Marked as Music: " + details.videoId, "font-weight: bold; color: lightgreen; font-size: 14px;");
+        gainDisabled = false
+        gainNode.gain.value = 1;
+        return true;
+    }
+
+    // If it's music and not marked as music by youtube, then this is the secondary backup check.
     let title = (details.title || '').toLowerCase();
     let description = (details.shortDescription || '').toLowerCase();
     let keywords = details.keywords || [];
@@ -581,7 +553,7 @@ async function attemptSongCheck() {
     // Check title.
     if (debug) console.log("🔊 AutoGain Songcheck: Checking Title:\n" + title)
     const titleTerms = ['song', 'music', 'rap'];
-    let titleMatches = titleTerms.filter(term => title.includes(term));
+    let titleMatches = titleTerms.filter(term => {const regex = new RegExp(`\\b${term}\\b`, 'i'); return regex.test(title);});
     if (titleMatches.length > 0) {
         matches += titleMatches.length;
         titleMatches.forEach(term => {matchDetails.push(`T: "${term}"`)});
@@ -604,6 +576,12 @@ async function attemptSongCheck() {
         keywordMatches.forEach(keyword => {matchDetails.push(`K: "${keyword}"`)});
     }
 
+    // Negative check: subtract 1 if "podcast" appears in the description
+    if (/\bpodcast\b/i.test(description)) {
+        matches -= 1;
+        matchDetails.push('NEG: "podcast"');
+    }
+
     console.log("%c🔊 AutoGain: Song check for: " + details.videoId + ` %c[${matches} matches]\n    ${matchDetails.length ? matchDetails.join(', ') : ''}`, "font-weight: bold; color: lightgreen; font-size: 14px;", "color: lightblue; font-size: 12px;");
 
     if (matches >= 3) {
@@ -620,15 +598,19 @@ async function updateGainFromStats(resetgain = false, smoothing = false, skipson
 
     let container = document.querySelector('.boost-container');
     let overlay = document.querySelector('.boost-overlay');
+    if (!overlay) return;
 
     if (resetgain) {gainDisabled = false}
-    if (skipsongcheck) {checkMusic = false; musicDetected = false} else {checkMusic = true}
     if (debug) console.log("🔊 AutoGain:", {gainDisabled, checkMusic})
 
-    if (checkMusic && config.attemptsongCheck && await attemptSongCheck()) {
-        musicDetected = true
-        overlay.setOverlayText("🔇 Music Detected");
-        return;
+    checkMusic = !skipsongcheck;
+    musicDetected = false;
+    if (checkMusic && config.attemptsongCheck) {
+        musicDetected = await attemptSongCheck();
+        if (musicDetected) {
+            overlay.setOverlayText("🔇 Music Detected");
+            return;
+        }
     }
 
     if (gainDisabled) {
@@ -644,12 +626,20 @@ async function updateGainFromStats(resetgain = false, smoothing = false, skipson
     if (debug) console.log("🔊 AutoGain: Await DB")
 
     // Get DB level from Stats For Nerds
-    const dB = await fastLoudnessRead();
+    let dB = null;
+    for (let i = 0; i < 4 && dB == null; i++) {
+        dB = await fastLoudnessRead();
+        if (dB == null) await new Promise(r => setTimeout(r, 500));
+    }
     if (debug) console.log("🔊 AutoGain: Got dB: " + dB)
-    //const dB = await openStatsPanelAndGetDb();
 
     // If the previous function returns null, then stop
-    if (dB == null) {overlay.setOverlayText(`🔊 Gain: Stable Volume Active`);return;}
+    if (dB == null) {
+        gainNode.gain.setTargetAtTime(1, audioCtx.currentTime, 0);
+        overlay.setOverlayText("🔊 Gain: No Gain (Couldn't read DB)");
+        return;
+    }
+    if (dB == "DRC") {overlay.setOverlayText(`🔊 Gain: Stable Volume Active`); return;}
 
     // Display the raw loudness on the overlay (This all happens so fast that you'll likely never see this)
     overlay.setOverlayText(`🔊 Gain: Content Loudness: ${dB} dB`);
@@ -667,14 +657,10 @@ async function updateGainFromStats(resetgain = false, smoothing = false, skipson
     }
 
     // Check if the adjusted gain to show if gain is being increased or decreased
-    const gainDiffDb = config.targetLoudnessDb - dB;
-    const sign = gainDiffDb > 0 ? '+' : '';
+    const appliedDb = 20 * Math.log10(gainTarget);   // after the maxGain clamp
+    const sign = appliedDb > 0 ? '+' : '';
     if (debug) console.log("🔊 AutoGain: Gain " + sign)
-
-    // Update the overlay text with the adjusted gain
-    if (dB != config.targetLoudnessDb) {
-        overlay.setOverlayText(`🔊 Gain: ${sign}${gainDiffDb.toFixed(2)} dB`);
-    } else {
-        overlay.setOverlayText(`🔊 Gain: No Gain`);
-    }
+    overlay.setOverlayText(Math.abs(appliedDb) < 0.005
+                           ? `🔊 Gain: No Gain`
+                           : `🔊 Gain: ${sign}${appliedDb.toFixed(2)} dB`);
 }
