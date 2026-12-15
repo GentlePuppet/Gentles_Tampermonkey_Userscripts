@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Youtube Gentle's Auto Gain
 // @author       GentlePuppet
-// @version      5.0.0
+// @version      5.0.1
 // @description  This script automatically boosts quiet YouTube videos or lowers loud videos by automatically adjusting audio gain with smoothing.
 // @match        https://www.youtube.com/*
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAFJ0lEQVR42uyd3XHaTBhGn2Vyb9yBU0HoIKID3IFdQaACxxUYKog7MB2IVBBcgekgcgX7XayYT0MkpNUf9u45M8x45Bt79+j9WxDGWiuAtkxYAkAgQCBAIEAgAAQCBAIEAgQCQCBAIEAgQCAABAIEAgQCBAJAIEAgQCBAIEAgAAQCBIJPxZeyi8aYi/5RVppKmp1cLrsmSVcV14skF/pXdjW/30t6r7ienV4z/14bd19KPoRqSi/2LNCJEEnFxifcz63lLIq4G0q4UQSyToRE0jdJNw2iAwzLXtJB0msuV2uxBhMol+aHpAX79SnYStqY+hRbK5Cstf+8fMSxUmoly+tTvlLrUTqUudI6AlnpSdKSmzkI1kZajZLC8oL4haI3yKL89lx91FmgXJ6UwjjognteJVGZK76DxBfkCZpZvseNaSxQXvOQtsInyfe6EY1SWF6pp6xtVMxP2/wuKeyB9YyORnteK1BhsgzxpbKks0ByE2aIk9q9r62BrMRzgOPm+tjWe9dAlrMtqEljdSlsxvpFz6yLQN9Zv+j53roGstJfueMLiJfMSNfeNVB+7oU8MLVnPJhQ/0CXOgiBYDCBSF9Q68I5gb6xblDnAhEIOkWgyjaeFh5OW3nfo4zw5JlyP4xSA9lQI8+fP9JigQ4tqHJiElULf3MjvbxIaep+hs6tfJxP50gS6e1NenoirXVkEnUHtlw6ke7uMKFB/CaFVRXWv365tJYkaNKTQHGmtTR1MpHWOqeweLm7c2ltuWQtOggU9zHGdOoK7Lc30lqNE3EX0U3a/jR1rT9t/5QU1pbFwg0hf/6kPkKgDmnt4YFpNimsh7QW5zS71InS03gZE+aHCe0A/9Z6LT0+SlkWvkLWGgQagiyTVivp+Tk6gaiB+qqPIp1mE4GG4PnZRaTQ0hoRaCQimmYTgYZmv3fRaLcjAkELZrOgp9kINBbFaTYCATi+sAQjsd26WuhwQCDw4HCQ7u/DKKJJYSNynE5//RqsPESgoQh1kEgEGpjdTprPXcqK4XCVCNRzugr9MJUINADrtatzIpTnXATaiyeU1aer+/vg2vIz7H0iUIYhZ9ry21tX68QjT6UT1EA+dc5m41JWxv2FQD4EOkUeUiBusWO6CniK3EcKq6qBXmnLw58ie/JKCmtCRFPkPmAOVGzLI5siD1kD7aNLV5EOAn0qQp8IFMctGPkUuQ+B4qyB4psij14DhZnC4p0i90GpE+eeVM+X7cL/TlS4cq4LoxWBWhcmviELSF9EIBglAr2yblDnAhEIqIHgcjXQuTZ+KvelcwDXRsq82njjwhZpDDLTMoWRxqDWgTqBfrN+0fO7i0BEIDjrQGURfYQzMQroYw3kexZ2ZMsaRsvW1DRSTQTasI7RUrv3tQIZaSf3grjYmQb73vRN9Y+sZ3Q02vNGAuUmrlnTaFibhlmntgsrYqVUUsL6Bp+65qX737ILK3IrZkMhs8/3uDFeAuUt3ZyiOszII2luPM8/vT+Zatzh2pyaKLiax1ueVgIVRFoRjYKJOqvWHvgU0VVYV1j/kLRgTz4FW0kb43nzl7rSh0AlMiVyX1R/I561+BEK44Pc+5p3kvam5fu8RhGoQqppQaTjGODqRC7GA/7ppyjJ+8n11qJ8OIE6RLIi04podtUgyiUfYJOrosN7xfXspOa8eK3ZWCCAwbswAAQCBAIEAgQCBAJAIEAgQCBAIAAEAgQCBAIEAkAgQCBAIEAgAAQCBAIEAgQCBAJAILgI/w0AulLH70WDn3gAAAAASUVORK5CYII=
@@ -146,6 +146,7 @@ let currentSource = null;
 let currentVideo = null;
 let gainDisabled = false;
 let musicDetected = false;
+let musicOverride = false;
 let checkMusic = true;
 
 //==================================================
@@ -455,6 +456,7 @@ function createOverlay() {
     disableGainBtn.addEventListener('click', async () => {
         if (gainDisabled || musicDetected) {
             gainDisabled = false;
+            musicOverride = true;
             await updateGainFromStats(false, true, true);
         } else {
             gainDisabled = true;
@@ -600,12 +602,12 @@ async function updateGainFromStats(resetgain = false, smoothing = false, skipson
     let overlay = document.querySelector('.boost-overlay');
     if (!overlay) return;
 
-    if (resetgain) {gainDisabled = false}
-    if (debug) console.log("🔊 AutoGain:", {gainDisabled, checkMusic})
+    if (resetgain) {gainDisabled = false; musicOverride = false;}
+    if (debug) console.log("🔊 AutoGain:", {gainDisabled, checkMusic, musicOverride})
 
     checkMusic = !skipsongcheck;
     musicDetected = false;
-    if (checkMusic && config.attemptsongCheck) {
+    if (checkMusic && config.attemptsongCheck && !musicOverride) {
         musicDetected = await attemptSongCheck();
         if (musicDetected) {
             overlay.setOverlayText("🔇 Music Detected");
